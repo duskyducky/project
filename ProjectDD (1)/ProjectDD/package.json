@@ -1,0 +1,50 @@
+{
+  "name": "project-dd",
+  "version": "1.0.0",
+  "description": "Project: D_D - copies a Google Drive folder to an external drive without deleting anything.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.projectdd.app",
+    "productName": "Project D_D",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": ".",
+        "filter": [
+          "rclone*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.utilities",
+      "artifactName": "ProjectDD-${arch}.dmg"
+    },
+    "nsis": {
+      "artifactName": "ProjectDD-Setup.exe",
+      "oneClick": true,
+      "perMachine": false
+    },
+    "directories": {
+      "buildResources": "build"
+    }
+  },
+  "author": "Project: D_D"
+}

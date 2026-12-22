@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="system" data-accent="blue"><head><meta charset="utf-8"><title>Project: D_D</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--fg:#15171c;--mut:#6a7081;--bd:#e4e7ed;--inp:#f0f2f6;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--sh:0 1px 2px rgba(20,24,40,.05),0 6px 20px rgba(20,24,40,.06)}
+:root[data-theme=dark]{--bg:#0f1013;--card:#18191e;--fg:#eceef3;--mut:#8d94a5;--bd:#2a2d35;--inp:#22252c;--ok:#4ade80;--okbg:#12301f;--warn:#fbbf24;--warnbg:#33260a;--sh:none}
+@media (prefers-color-scheme:dark){:root[data-theme=system]{--bg:#0f1013;--card:#18191e;--fg:#eceef3;--mut:#8d94a5;--bd:#2a2d35;--inp:#22252c;--ok:#4ade80;--okbg:#12301f;--warn:#fbbf24;--warnbg:#33260a;--sh:none}}
+:root[data-accent=blue]{--acc:#2f6bff}:root[data-accent=green]{--acc:#16a34a}:root[data-accent=purple]{--acc:#7c3aed}
+:root[data-accent=orange]{--acc:#ea6a0a}:root[data-accent=rose]{--acc:#e11d62}:root[data-accent=teal]{--acc:#0d9488}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:14px/1.45 system-ui,"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--fg)}
+.app{max-width:560px;margin:0 auto;padding:22px 20px 28px}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root[dir=rtl] .flip{transform:scaleX(-1)}
+
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:44px;height:44px;border-radius:13px;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
+.logo svg{width:30px;height:auto}
+header .t{flex:1;min-width:0}
+h1{font-size:18px;margin:0;line-height:1.2}
+.sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--bd);background:var(--card);display:grid;place-items:center;box-shadow:var(--sh)}
+.icon-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step{width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);font-weight:700;font-size:13px;display:grid;place-items:center}
+.card-h h2{font-size:15px;margin:0;flex:1}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--warnbg);color:var(--warn)}
+.pill.on{background:var(--okbg);color:var(--ok)}
+.row{display:flex;gap:8px;align-items:stretch}
+.field-l{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 6px;font-weight:600}
+select,input[type=text]{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--inp);color:var(--fg);font:inherit}
+select:focus,input[type=text]:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--inp);font-weight:600;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.grow{flex:1}
+.hint{color:var(--mut);font-size:12px;margin-top:6px}
+.vol{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px dashed var(--bd);border-radius:10px;background:var(--inp)}
+.vol svg{color:var(--acc)}
+.vol span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;unicode-bidi:plaintext}
+.vol.empty span{color:var(--mut);direction:inherit}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.actions{grid-template-columns:1fr}}
+.go{padding:14px;border:2px solid var(--acc);border-radius:14px;background:var(--acc);color:#fff;text-align:start;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 30%,transparent)}
+.go.alt{background:var(--card);color:var(--acc);box-shadow:var(--sh)}
+.go .bt{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;min-height:22px}
+.go .bd{font-size:12px;opacity:.85;line-height:1.35}
+.go:hover:not(:disabled){filter:brightness(1.07)}
+.go:disabled{opacity:.6;cursor:default}
+.spin{width:16px;height:16px;border:2.5px solid color-mix(in srgb,currentColor 35%,transparent);border-top-color:currentColor;border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.safe{display:flex;gap:10px;align-items:flex-start;margin:14px 2px;color:var(--mut);font-size:12.5px}
+.safe svg{color:var(--ok);margin-top:1px}
+details{margin-top:4px}
+summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--mut);padding:6px 2px}
+#log{height:170px;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font:12px/1.5 ui-monospace,Consolas,Menlo,monospace;margin-top:6px}
+#log div{white-space:pre-wrap;word-break:break-word}
+#log div.raw{direction:ltr;text-align:left;color:var(--mut)}
+
+/* settings */
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sh h1{flex:1}
+.grp{background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);margin-bottom:14px}
+.set{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--bd)}
+.set:last-child{border-bottom:0}
+.set .l{flex:1;min-width:0}
+.set .n{font-weight:600}
+.set .d{color:var(--mut);font-size:12.5px;margin-top:2px}
+.seg{display:inline-flex;background:var(--inp);border:1px solid var(--bd);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-weight:600;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.sw{display:flex;gap:8px}
+.sw button{width:26px;height:26px;border-radius:50%;border:3px solid transparent;background:var(--c);padding:0;box-shadow:0 0 0 1px var(--bd)}
+.sw button[aria-checked=true]{border-color:var(--card);box-shadow:0 0 0 2px var(--c)}
+.switch{position:relative;width:46px;height:26px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.switch span{position:absolute;inset:0;border-radius:99px;background:var(--bd);transition:.15s}
+.switch span::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked+span{background:var(--acc)}
+.switch input:checked+span::after{inset-inline-start:23px}
+.switch input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.set select{width:auto;min-width:110px}
+.note{display:flex;gap:10px;align-items:center;background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12.5px}
+.note .btn{margin-inline-start:auto;padding:6px 12px;color:var(--fg)}
+.set.col{flex-direction:column;align-items:stretch;gap:6px}
+.set.col .hd{display:flex;flex-direction:column}
+.set.col input[type=text]{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12.5px}
+.set.col label.fl{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:6px}
+.help summary{font-weight:600;color:var(--acc)}
+.help ol{margin:8px 0 8px;padding-inline-start:22px;color:var(--fg);font-size:13px}
+.help li{margin:6px 0}
+.ver{text-align:center;color:var(--mut);font-size:12px;margin-top:6px}
+</style></head><body>
+<div class="app">
+
+<!-- ============ MAIN ============ -->
+<div id="main">
+  <header>
+    <div class="logo"><svg viewBox="44 150 424 210" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M68 170H92A85 85 0 0 1 92 340H68Z"/><path d="M231 340H281"/><path d="M335 170H359A85 85 0 0 1 359 340H335Z" opacity=".72"/></g></svg></div>
+    <div class="t"><h1 data-i18n="app_title"></h1><div class="sub" data-i18n="subtitle"></div></div>
+    <button class="icon-btn" id="openSettings" data-i18n-title="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </header>
+
+  <section class="card">
+    <div class="card-h"><div class="step">1</div><h2 data-i18n="step1"></h2><span class="pill" id="pill"></span></div>
+    <div class="note" id="keyNote"><span data-i18n="key_note"></span><button class="btn" id="keySetup" data-i18n="key_setup"></button></div>
+    <div class="row">
+      <button class="btn grow" id="conn"></button>
+      <button class="btn grow" id="refresh" data-i18n="load_folders"></button>
+    </div>
+    <label class="field-l" for="folder" data-i18n="drive_folder"></label>
+    <select id="folder"></select>
+    <input type="text" id="remote" dir="ltr" style="margin-top:8px" spellcheck="false">
+    <div class="hint" data-i18n="or_type"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><div class="step">2</div><h2 data-i18n="step2"></h2></div>
+    <div class="row">
+      <div class="vol empty" id="volBox"><svg viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5 13l2-8h10l2 8"/><circle cx="17" cy="16.5" r=".6"/></svg><span id="vol"></span></div>
+      <button class="btn" id="pick" data-i18n="choose"></button>
+    </div>
+  </section>
+
+  <div class="actions"><button class="go" id="syncAdd"></button><button class="go alt" id="syncNew"></button></div>
+
+  <div class="safe"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="safe_note"></span></div>
+
+  <details open><summary data-i18n="activity"></summary><div id="log"></div></details>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<div id="settings" hidden>
+  <div class="sh">
+    <button class="icon-btn" id="back" data-i18n-title="back"><svg class="flip" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 data-i18n="settings"></h1>
+  </div>
+
+  <div class="grp">
+    <div class="set"><div class="l"><div class="n" data-i18n="language"></div></div>
+      <div class="seg" id="segLang"><button data-val="en">English</button><button data-val="ar">العربية</button></div></div>
+    <div class="set"><div class="l"><div class="n" data-i18n="appearance"></div></div>
+      <div class="seg" id="segTheme"><button data-val="system" data-i18n="system"></button><button data-val="light" data-i18n="light"></button><button data-val="dark" data-i18n="dark"></button></div></div>
+    <div class="set"><div class="l"><div class="n" data-i18n="accent"></div></div>
+      <div class="sw" id="sw" role="radiogroup">
+        <button data-val="blue" style="--c:#2f6bff" role="radio"></button><button data-val="green" style="--c:#16a34a" role="radio"></button>
+        <button data-val="purple" style="--c:#7c3aed" role="radio"></button><button data-val="orange" style="--c:#ea6a0a" role="radio"></button>
+        <button data-val="rose" style="--c:#e11d62" role="radio"></button><button data-val="teal" style="--c:#0d9488" role="radio"></button>
+      </div></div>
+  </div>
+
+  <div class="grp" id="keyGroup">
+    <div class="set col">
+      <div class="hd"><div class="n" data-i18n="gs_title"></div><div class="d" data-i18n="gs_desc"></div></div>
+      <label class="fl" for="cid" data-i18n="client_id"></label>
+      <input type="text" id="cid" spellcheck="false" autocomplete="off" placeholder="123456789-abc....apps.googleusercontent.com">
+      <label class="fl" for="csec" data-i18n="client_secret"></label>
+      <input type="text" id="csec" spellcheck="false" autocomplete="off" placeholder="GOCSPX-...">
+      <div class="d" data-i18n="gs_after"></div>
+      <details class="help" id="help"><summary data-i18n="gs_help"></summary>
+        <ol><li data-i18n="gs1"></li><li data-i18n="gs2"></li><li data-i18n="gs3"></li><li data-i18n="gs4"></li><li data-i18n="gs5"></li><li data-i18n="gs6"></li><li data-i18n="gs7"></li></ol>
+        <button class="btn" id="openConsole" data-i18n="gs_open"></button>
+      </details>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="set"><div class="l"><div class="n" data-i18n="startup"></div><div class="d" data-i18n="startup_desc"></div></div>
+      <label class="switch"><input type="checkbox" id="startup"><span></span></label></div>
+    <div class="set"><div class="l"><div class="n" data-i18n="wait"></div><div class="d" data-i18n="wait_desc"></div></div>
+      <select id="wait"></select></div>
+  </div>
+
+  <div class="grp">
+    <div class="set"><div class="l"><div class="n" data-i18n="about"></div><div class="d" data-i18n="about_desc"></div></div></div>
+  </div>
+  <div class="ver">Project: D_D 1.0.0</div>
+</div>
+
+</div>
+<script>
+const I18N={
+ en:{app_title:'Project: D_D',subtitle:'Copy Google Drive to an external drive, deleting nothing',settings:'Settings',back:'Back',
+  step1:'Google Drive',connected:'Connected',not_connected:'Not connected',connect:'Connect Google Drive',reconnect:'Reconnect',load_folders:'Load folders',
+  drive_folder:'Drive folder',entire_drive:'Entire Drive',or_type:'Or type a path, e.g. Work/Projects',
+  step2:'External drive',no_volume_chosen:'No drive chosen',choose:'Choose…',syncing:'Syncing…',add_btn:'Add files only',add_desc:'Adds new and changed files. Keeps everything already on the drive.',snap_btn:'Create new copy',snap_desc:'Makes a brand-new dated folder with all current files.',
+  safe_note:'Nothing is ever deleted from your drive. Replaced files are kept in DriveBackup_versions, and new copies go to DriveBackup_Snapshots.',activity:'Activity',
+  language:'Language',appearance:'Appearance',system:'System',light:'Light',dark:'Dark',accent:'Accent color',
+  startup:'Run at startup',startup_fail:'Could not change the startup setting.',startup_desc:'Syncs quietly when you sign in, as soon as the drive is plugged in.',
+  wait:'Wait for drive',wait_desc:'How long to wait for the drive to appear when starting up.',min:'{n} min',
+  about:'About',about_desc:'Copies only. Nothing is ever deleted from the external drive.',
+  already_running:'A sync is already running.',no_volume:'External drive not found. Plug it in or choose it again.',
+  cannot_write:'Cannot write to the drive: {msg}',copying:'Copying {remote} to {dest}',
+  rclone_missing:"rclone not found. Put it in the app's bin folder before building, or install it from rclone.org.",
+  done:'Done.',done_errors:'Finished with errors (see the log above).',opening_signin:'Opening Google sign-in in your browser…',
+  connected_ok:'Google Drive connected.',connect_fail:'Connection failed. Is rclone installed?',
+  folders_loaded:'Loaded {n} folders.',folders_fail:'Could not load folders. Connect Google Drive first.',
+  gs_title:'Google sign-in key',gs_desc:"Google now requires your own free key to connect (rclone's shared key is limited and is being retired). Set it up once.",client_id:'Client ID',client_secret:'Client secret',gs_after:'After saving, go back and press Connect Google Drive.',gs_help:'How to get your key (free, about 5 minutes)',gs1:'Open Google Cloud Console and create a new project (any name).',gs2:'Go to APIs & Services > Library, search for "Google Drive API" and click Enable.',gs3:'Open Google Auth Platform (or OAuth consent screen). Enter an app name and your email, choose Audience: External, add your email as the contact, and create.',gs4:'Under Audience, set the publishing status to In production, so your sign-in does not expire after 7 days.',gs5:'Go to Clients (or Credentials) > Create client > Application type: Desktop app > Create.',gs6:'Copy the Client ID and Client secret into the boxes above.',gs7:"Press Connect Google Drive. If Google says the app isn't verified, choose Advanced > Go to the app > Allow. That is normal for your own key.",gs_open:'Open Google Cloud Console',key_note:'Google needs your own free sign-in key before the app can connect. One-time setup.',key_setup:'Set up',bad_client_id:'The Client ID should end with apps.googleusercontent.com. Check what you copied.',connect_hint:"Sign-in failed. If rclone's shared key is the cause, add your own key in Settings (Google sign-in key).",using_own:'Signing in with your own Google key…',rclone_ui:'rclone was not found. Install it from rclone.org/downloads, then reopen the app.'},
+ ar:{app_title:'Project: D_D',subtitle:'انسخ Google Drive إلى قرص خارجي دون حذف أي شيء',settings:'الإعدادات',back:'رجوع',
+  step1:'Google Drive',connected:'متصل',not_connected:'غير متصل',connect:'الاتصال بـ Google Drive',reconnect:'إعادة الاتصال',load_folders:'تحميل المجلدات',
+  drive_folder:'مجلد Drive',entire_drive:'كامل Drive',or_type:'أو اكتب المسار، مثل: Work/Projects',
+  step2:'القرص الخارجي',no_volume_chosen:'لم يتم اختيار قرص',choose:'اختيار',syncing:'جارٍ المزامنة…',add_btn:'إضافة الملفات فقط',add_desc:'يضيف الملفات الجديدة والمعدّلة ويُبقي كل ما هو موجود على القرص.',snap_btn:'إنشاء نسخة جديدة',snap_desc:'ينشئ مجلدًا جديدًا بتاريخ اليوم يحتوي على جميع الملفات الحالية.',
+  safe_note:'لا يُحذف أي شيء من القرص أبدًا. الملفات المستبدلة تُحفظ في DriveBackup_versions، والنسخ الجديدة في DriveBackup_Snapshots.',activity:'النشاط',
+  language:'اللغة',appearance:'المظهر',system:'النظام',light:'فاتح',dark:'داكن',accent:'لون التطبيق',
+  startup:'التشغيل عند بدء النظام',startup_fail:'تعذّر تغيير إعداد التشغيل عند بدء النظام.',startup_desc:'يزامن بصمت عند تسجيل الدخول بمجرد توصيل القرص.',
+  wait:'انتظار القرص',wait_desc:'المدة التي ينتظر فيها التطبيق ظهور القرص عند بدء التشغيل.',min:'{n} دقيقة',
+  about:'حول التطبيق',about_desc:'نسخ فقط. لا يتم حذف أي شيء من القرص الخارجي أبدًا.',
+  already_running:'المزامنة قيد التشغيل بالفعل.',no_volume:'لم يتم العثور على القرص الخارجي. قم بتوصيله أو اختره مجددًا.',
+  cannot_write:'تعذّرت الكتابة على القرص: {msg}',copying:'جارٍ نسخ {remote} إلى {dest}',
+  rclone_missing:'لم يتم العثور على rclone. ضعه في مجلد bin قبل البناء أو ثبّته من rclone.org.',
+  done:'تمت المزامنة.',done_errors:'انتهت المزامنة مع أخطاء (راجع السجل أعلاه).',opening_signin:'جارٍ فتح تسجيل الدخول إلى Google في المتصفح…',
+  connected_ok:'تم الاتصال بـ Google Drive.',connect_fail:'فشل الاتصال. هل rclone مثبّت؟',
+  folders_loaded:'تم تحميل {n} مجلدًا.',folders_fail:'تعذّر تحميل المجلدات. اتصل بـ Google Drive أولاً.',
+  gs_title:'مفتاح تسجيل الدخول إلى Google',gs_desc:'تتطلب Google الآن مفتاحًا مجانيًا خاصًا بك للاتصال (المفتاح المشترك في rclone محدود وسيتوقف). أعدّه مرة واحدة فقط.',client_id:'معرّف العميل (Client ID)',client_secret:'سر العميل (Client secret)',gs_after:'بعد الحفظ، ارجع واضغط «الاتصال بـ Google Drive».',gs_help:'كيف تحصل على المفتاح (مجاني، حوالي 5 دقائق)',gs1:'افتح Google Cloud Console وأنشئ مشروعًا جديدًا (بأي اسم).',gs2:'اذهب إلى APIs & Services ثم Library، وابحث عن «Google Drive API» واضغط Enable.',gs3:'افتح Google Auth Platform (أو OAuth consent screen). أدخل اسم التطبيق وبريدك الإلكتروني، واختر Audience: External، وأضف بريدك كجهة اتصال، ثم أنشئ.',gs4:'من Audience اجعل حالة النشر In production حتى لا ينتهي تسجيل الدخول بعد 7 أيام.',gs5:'اذهب إلى Clients (أو Credentials) ثم Create client، واختر نوع التطبيق Desktop app ثم Create.',gs6:'انسخ Client ID وClient secret إلى الخانتين أعلاه.',gs7:'اضغط «الاتصال بـ Google Drive». إذا ظهر تنبيه أن التطبيق غير موثّق، اختر Advanced ثم Go to the app ثم Allow. هذا أمر طبيعي مع مفتاحك الخاص.',gs_open:'فتح Google Cloud Console',key_note:'تحتاج Google إلى مفتاح تسجيل دخول مجاني خاص بك قبل أن يتصل التطبيق. الإعداد مرة واحدة فقط.',key_setup:'إعداد',bad_client_id:'يجب أن ينتهي Client ID بـ apps.googleusercontent.com. تحقق مما نسخته.',connect_hint:'فشل تسجيل الدخول. إذا كان السبب مفتاح rclone المشترك، فأضف مفتاحك الخاص من الإعدادات (مفتاح تسجيل الدخول إلى Google).',using_own:'جارٍ تسجيل الدخول بمفتاح Google الخاص بك…',rclone_ui:'لم يتم العثور على rclone. ثبّته من rclone.org/downloads ثم أعد فتح التطبيق.'}
+};
+const $=id=>document.getElementById(id);
+let prefs={clientId:'',clientSecret:'',language:'en',theme:'system',accent:'blue',waitMinutes:5,startup:false,remote:'gdrive:',volume:''};
+let busy=null,connected=false,folders=[];
+// {name} values are wrapped in bidi isolates so paths stay intact inside Arabic sentences
+const t=(k,p)=>{let s=(I18N[prefs.language]||I18N.en)[k]??I18N.en[k]??k;
+  return p?s.replace(/\{(\w+)\}/g,(_,n)=>'\u2066'+(p[n]??'')+'\u2069'):s};
+
+function addLog(text,raw){const l=$('log'),d=document.createElement('div');if(raw)d.className='raw';d.textContent=text;l.appendChild(d);while(l.childElementCount>500)l.firstChild.remove();l.scrollTop=l.scrollHeight}
+api.onLog(m=>m.key==='raw'?addLog(m.p.text,true):addLog(t(m.key,m.p)));
+
+function setOptions(){
+  const sel=$('folder');sel.textContent='';
+  const add=(label,val)=>{const o=document.createElement('option');o.value=val;o.textContent=label;sel.appendChild(o)};
+  add(t('entire_drive'),'gdrive:');folders.forEach(n=>add(n,'gdrive:'+n));
+  // saved folder not in the loaded list yet: still show it so the dropdown is never blank
+  if(prefs.remote!=='gdrive:'&&!folders.some(n=>'gdrive:'+n===prefs.remote))add(prefs.remote.slice(prefs.remote.indexOf(':')+1),prefs.remote);
+  sel.value=prefs.remote;if(sel.value!==prefs.remote)sel.selectedIndex=-1;
+}
+function paintGo(btn,titleKey,descKey,active){
+  btn.replaceChildren();
+  const top=document.createElement('div');top.className='bt';
+  if(active){const s=document.createElement('div');s.className='spin';top.append(s,t('syncing'))}else top.textContent=t(titleKey);
+  const d=document.createElement('div');d.className='bd';d.textContent=t(descKey);
+  btn.append(top,d);btn.disabled=!!busy;
+}
+function render(){
+  const d=document.documentElement;
+  d.lang=prefs.language;d.dir=prefs.language==='ar'?'rtl':'ltr';d.dataset.theme=prefs.theme;d.dataset.accent=prefs.accent;
+  document.title=t('app_title');
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-title]').forEach(e=>e.title=t(e.dataset.i18nTitle));
+  const pill=$('pill');pill.textContent=t(connected?'connected':'not_connected');pill.classList.toggle('on',connected);
+  $('conn').textContent=t(connected?'reconnect':'connect');
+  const vb=$('volBox');vb.classList.toggle('empty',!prefs.volume);$('vol').textContent=prefs.volume||t('no_volume_chosen');
+  paintGo($('syncAdd'),'add_btn','add_desc',busy==='add');paintGo($('syncNew'),'snap_btn','snap_desc',busy==='new');
+  $('remote').value=prefs.remote;setOptions();
+  $('cid').value=prefs.clientId||'';$('csec').value=prefs.clientSecret||'';
+  $('keyNote').hidden=!!(prefs.clientId&&prefs.clientSecret);
+  document.querySelectorAll('#segLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.val===prefs.language));
+  document.querySelectorAll('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.val===prefs.theme));
+  document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-checked',b.dataset.val===prefs.accent));
+  $('startup').checked=prefs.startup;
+  const w=$('wait');w.textContent='';[1,5,10,30].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=t('min',{n});w.appendChild(o)});w.value=prefs.waitMinutes;
+}
+const persist=(patch)=>{Object.assign(prefs,patch);render();return api.saveConfig(patch)};
+async function refreshStatus(){connected=await api.driveStatus();render()}
+
+(async()=>{
+  const guess=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';
+  prefs.language=guess;render();
+  const c=await api.getConfig();
+  prefs={...prefs,...c,language:c.language||guess};
+  render();refreshStatus();
+  api.checkRclone().then(ok=>{if(!ok)addLog(t('rclone_ui'))});
+})();
+
+$('openSettings').onclick=()=>{$('main').hidden=true;$('settings').hidden=false;scrollTo(0,0)};
+$('back').onclick=()=>{$('settings').hidden=true;$('main').hidden=false};
+$('segLang').onclick=e=>{const v=e.target.dataset?.val;if(v)persist({language:v})};
+$('segTheme').onclick=e=>{const v=e.target.dataset?.val;if(v)persist({theme:v})};
+$('sw').onclick=e=>{const v=e.target.dataset?.val;if(v)persist({accent:v})};
+$('wait').onchange=e=>persist({waitMinutes:Number(e.target.value)});
+$('startup').onchange=async e=>{
+  const on=e.target.checked;let ok=false;
+  try{ok=await api.setStartup(on)}catch{}
+  if(ok)prefs.startup=on;else{e.target.checked=!on;addLog(t('startup_fail'))}
+};
+
+$('pick').onclick=async()=>{const v=await api.pickVolume();if(v)persist({volume:v})};
+$('folder').onchange=e=>persist({remote:e.target.value});
+$('remote').onchange=async e=>{const c=await api.saveConfig({remote:e.target.value});prefs.remote=c.remote;render()};
+
+async function loadFolders(){
+  const f=await api.listFolders();
+  if(!f){addLog(t('folders_fail'));return}
+  folders=f;render();addLog(t('folders_loaded',{n:f.length}));
+}
+$('refresh').onclick=loadFolders;
+$('conn').onclick=async()=>{
+  // save what is typed in the key boxes first (the change event may not have finished yet)
+  const k=await api.saveConfig({clientId:$('cid').value,clientSecret:$('csec').value});
+  prefs.clientId=k.clientId;prefs.clientSecret=k.clientSecret;render();
+  if(prefs.clientId&&!/\.apps\.googleusercontent\.com$/i.test(prefs.clientId)){addLog(t('bad_client_id'));return}
+  $('conn').disabled=true;
+  const ok=await api.connectDrive();
+  $('conn').disabled=false;
+  addLog(t(ok?'connected_ok':'connect_fail'));
+  await refreshStatus();
+  if(ok)loadFolders();
+};
+for(const [id,key] of [['cid','clientId'],['csec','clientSecret']])
+  $(id).onchange=async e=>{const r=await api.saveConfig({[key]:e.target.value});prefs[key]=r[key];render()};
+$('keySetup').onclick=()=>{$('openSettings').click();$('help').open=true;$('keyGroup').scrollIntoView()};
+$('openConsole').onclick=()=>api.openLink('https://console.cloud.google.com/');
+async function doSync(mode){
+  if(busy)return;
+  const typed=$('remote').value;           // read the box BEFORE render() can reset it
+  busy=mode;prefs.remote=typed;render();
+  try{
+    const c=await api.saveConfig({remote:typed});prefs.remote=c.remote;   // normalised, e.g. Docs -> gdrive:Docs
+    await api.sync({remote:c.remote,volume:prefs.volume,mode});
+  }finally{busy=null;render()}
+}
+$('syncAdd').onclick=()=>doSync('add');
+$('syncNew').onclick=()=>doSync('new');
+</script></body></html>
