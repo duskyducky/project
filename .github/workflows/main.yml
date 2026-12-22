@@ -7,24 +7,37 @@ on:
 jobs:
   windows:
     runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: 'ProjectDD (1)'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Find the app folder
+        shell: pwsh
+        run: |
+          $p = Get-ChildItem -Recurse -Filter package.json | Where-Object FullName -notmatch 'node_modules' | Select-Object -First 1
+          if (-not $p) { Write-Host "package.json was not found. Upload it to the repository."; exit 1 }
+          Write-Host "Building from $($p.DirectoryName)"
+          "APP_DIR=$($p.DirectoryName)" >> $env:GITHUB_ENV
       - name: Get rclone
         shell: pwsh
+        working-directory: ${{ env.APP_DIR }}
         run: |
           Invoke-WebRequest https://downloads.rclone.org/rclone-current-windows-amd64.zip -OutFile r.zip
           Expand-Archive r.zip -DestinationPath r
           New-Item -ItemType Directory -Force bin
           Copy-Item (Get-ChildItem r -Recurse -Filter rclone.exe | Select-Object -First 1).FullName bin\rclone.exe
       - run: npm install
+        working-directory: ${{ env.APP_DIR }}
       - run: npm run dist
+        working-directory: ${{ env.APP_DIR }}
+      - name: Collect the installer
+        shell: pwsh
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\out"
+          Copy-Item dist\*.exe "$env:GITHUB_WORKSPACE\out"
       - uses: actions/upload-artifact@v4
         with:
           name: Windows-installer
-          path: 'ProjectDD (1)/dist/*.exe'
+          path: out/*.exe
