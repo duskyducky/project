@@ -1,0 +1,30 @@
+name: Build apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: 'ProjectDD (1)'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get rclone
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://downloads.rclone.org/rclone-current-windows-amd64.zip -OutFile r.zip
+          Expand-Archive r.zip -DestinationPath r
+          New-Item -ItemType Directory -Force bin
+          Copy-Item (Get-ChildItem r -Recurse -Filter rclone.exe | Select-Object -First 1).FullName bin\rclone.exe
+      - run: npm install
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-installer
+          path: 'ProjectDD (1)/dist/*.exe'
